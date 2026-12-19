@@ -202,16 +202,16 @@ nav .cta{background:var(--coral);color:#1a0b08;padding:10px 16px;border-radius:8
     <div>
       <h3>Where should your down payment sit?</h3>
       <p class="find">For money needed in two years, stocks finished behind T-bills in 22% of start months since 1960.</p>
-      <p>I built an interactive dashboard that replays every start month since 1926. You set your savings and timeline, then compare stocks, T-bills and half of each.</p>
-      <p>dbt models turn raw monthly returns into tested tables in DuckDB, and Evidence turns those into the dashboard. Taxes, fees and inflation are left out, and it shows history, not advice.</p>
-      <ul><li>SQL</li><li>dbt</li><li>DuckDB</li><li>Evidence</li></ul>
+      <p>I built an interactive dashboard that replays every start month since 1926. You set your savings and timeline, then compare stocks, T-bills and half of each. It also shows what T-bills pay today.</p>
+      <p>It runs as an automated pipeline. Every weekday, GitHub Actions downloads the latest market and Treasury data, then dbt builds and tests the tables in DuckDB. If anything changed, the Evidence dashboard is rebuilt and published. Taxes, fees and inflation are left out, and it shows history, not advice.</p>
+      <ul><li>SQL</li><li>dbt</li><li>DuckDB</li><li>Evidence</li><li>GitHub Actions</li></ul>
       <div class="btns"><a class="btn p" href="https://ccashman24.github.io/data-projects/down-payment-parking/" target="_blank" rel="noopener">Open the dashboard</a><a class="btn s" href="https://github.com/ccashman24/data-projects/tree/main/projects/down-payment-parking" target="_blank" rel="noopener">View the code</a></div>
     </div>
     <div>
       <h4>How often savers ended with less than they put in</h4>
       <div class="key"><span class="o">All in stocks</span><span>Half stocks, half T-bills</span></div>
       <div id="park"></div>
-      <p class="small">By years until the money is needed, for start months since 1960. Example saver: $20,000 to start plus $1,000 a month. T-bills never lost money. Data: Kenneth R. French Data Library.</p>
+      <p class="small">By years until the money is needed, for start months since 1960. Example saver: $20,000 to start plus $1,000 a month. T-bills never lost money. Data: Kenneth R. French Data Library, through October 2026.</p>
       <dl class="moves">
         <div><dt>$44,000</dt><dd>Put in over two years</dd></div>
         <div><dt>$25,795</dt><dd>Worst result in stocks</dd></div>
