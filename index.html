@@ -219,6 +219,28 @@ nav .cta{background:var(--coral);color:#1a0b08;padding:10px 16px;border-radius:8
       </dl>
     </div>
   </article>
+  <article class="case" id="nfl-stats-assistant">
+    <div>
+      <h3>Can AI answer NFL questions with its own SQL?</h3>
+      <p class="find">On 10 new questions, the cheaper model got 8 right for about a penny. The bigger one got 9 for 36 cents.</p>
+      <p>I built an assistant that takes a question in plain English, writes the SQL, runs it on 770,000 NFL plays and explains the answer. It can only read the data. Code grades the clear-cut replies, and I made the final call on the open-ended ones.</p>
+      <p>The most serious mistake was a confident one: both models undercounted Josh Allen's touchdowns, because the data spells his name two ways. The fix was a better table of players, not a bigger model.</p>
+      <ul><li>Claude API</li><li>Python</li><li>SQL</li><li>DuckDB</li></ul>
+      <a class="btn p" href="https://github.com/ccashman24/data-projects/tree/main/projects/nfl-stats-assistant" target="_blank" rel="noopener">View the code on GitHub</a>
+    </div>
+    <div>
+      <h4>Score and cost on 10 new questions</h4>
+      <div class="key"><span class="o">Claude Opus 5.5</span><span>Claude Haiku 5.5</span></div>
+      <div class="pair"><span>Correct</span><div><p><i style="width:72%"></i>9</p><p><i style="width:64%"></i>8</p></div></div>
+      <div class="pair"><span>Cost</span><div><p><i style="width:72%"></i>36¢</p><p><i style="width:2%"></i>1¢</p></div></div>
+      <p class="small">One run per model, before any fixes, so a one-question gap could be chance. Data: nflverse (CC BY 4.0), 2010 to 2025.</p>
+      <dl class="moves">
+        <div><dt>99</dt><dd>Players spelled more than one way in the data</dd></div>
+        <div><dt>3 of 3</dt><dd>Reruns that got Josh Allen's total right after the fix</dd></div>
+        <div><dt>30</dt><dd>Test questions, with every reply saved</dd></div>
+      </dl>
+    </div>
+  </article>
 </div></section>
 
 <style>
