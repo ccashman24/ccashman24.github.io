@@ -41,7 +41,7 @@ nav .links a:hover{color:var(--ink)}
 nav .cta{background:#d5dbe3;color:#0a1730;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
 </style>
 <nav><div class="wrap">
-  <a class="me" href="#top">connor<span>.data</span></a>
+  <a class="me" href="#top">Connor <span>Cashman</span></a>
   <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a></div>
   <a class="cta" href="#contact">Contact</a>
 </div></nav>
@@ -67,7 +67,7 @@ nav .cta{background:#d5dbe3;color:#0a1730;padding:10px 16px;border-radius:8px;te
 <header class="band" id="top"><div class="wrap hero">
   <div>
     <h1>Data Analyst Portfolio</h1>
-    <p>Data analyst with nine years in financial and regulatory analytics, from Capital One to Fanatics. This is where I share personal data analysis and data science projects.</p>
+    <p>I'm Connor Cashman, with nine years in financial and regulatory analytics, from Capital One to Fanatics. This is where I share personal data analysis and data science projects.</p>
     <div class="btns"><a class="btn p" href="#projects">See projects</a><a class="btn s" href="#contact">Get in touch</a></div>
   </div>
   <div class="term" aria-hidden="true">
@@ -107,7 +107,7 @@ nav .cta{background:#d5dbe3;color:#0a1730;padding:10px 16px;border-radius:8px;te
   <div>
     <h2>About me</h2>
     <p>I've spent my career in data-heavy, high-stakes places: regulatory and financial reporting, marketing campaign analytics, and the pipelines and dashboards behind them.</p>
-    <p>Day to day I work in SQL, dbt and BI tools. Outside work I build personal projects to push further into data science and modelling. The four below cover home buying, NFL win probability, where to keep a down payment, and an AI assistant that answers NFL questions.</p>
+    <p>Day to day I work in SQL, dbt and BI tools. Outside work I build personal projects to push further into data science and modelling. The three below cover home buying, NFL win probability and an AI assistant that answers NFL questions.</p>
   </div>
   <ol class="tl">
     <li><span class="when">Now</span><h3>Data Analyst III · Fanatics</h3><p>Predictive Markets team. Regulatory and financial reporting with dbt, SQL and Sigma dashboards.</p></li>
@@ -198,27 +198,6 @@ nav .cta{background:#d5dbe3;color:#0a1730;padding:10px 16px;border-radius:8px;te
       </dl>
     </div>
   </article>
-  <article class="case" id="down-payment-parking">
-    <div>
-      <h3>Where should your down payment sit?</h3>
-      <p class="find">For money needed in two years, stocks finished behind T-bills in 22% of start months since 1960.</p>
-      <p>I built an interactive dashboard that replays every start month since 1926. You set your savings and timeline, then compare stocks, T-bills and half of each. It also shows what T-bills pay today.</p>
-      <p>It runs as an automated pipeline. Every weekday, GitHub Actions downloads the latest market and Treasury data, then dbt builds and tests the tables in DuckDB. If anything changed, the Evidence dashboard is rebuilt and published. Taxes, fees and inflation are left out, and it shows history, not advice.</p>
-      <ul><li>SQL</li><li>dbt</li><li>DuckDB</li><li>Evidence</li><li>GitHub Actions</li></ul>
-      <div class="btns"><a class="btn p" href="https://ccashman24.github.io/data-projects/down-payment-parking/" target="_blank" rel="noopener">Open the dashboard</a><a class="btn s" href="https://github.com/ccashman24/data-projects/tree/main/projects/down-payment-parking" target="_blank" rel="noopener">View the code</a></div>
-    </div>
-    <div>
-      <h4>How often savers ended with less than they put in</h4>
-      <div class="key"><span class="o">All in stocks</span><span>Half stocks, half T-bills</span></div>
-      <div id="park"></div>
-      <p class="small">By years until the money is needed, for start months since 1960. Example saver: $20,000 to start plus $1,000 a month. T-bills never lost money. Data: Kenneth R. French Data Library, through October 2026.</p>
-      <dl class="moves">
-        <div><dt>$44,000</dt><dd>Put in over two years</dd></div>
-        <div><dt>$25,795</dt><dd>Worst result in stocks</dd></div>
-        <div><dt>$52,282</dt><dd>Typical result in stocks</dd></div>
-      </dl>
-    </div>
-  </article>
   <article class="case" id="nfl-stats-assistant">
     <div>
       <h3>Can AI answer NFL questions with its own SQL?</h3>
@@ -300,8 +279,6 @@ footer a{color:var(--mute)}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const years=[["Frederick, MD",2.8,"a"],["Prince William, VA",3.3],["Montgomery, MD",3.4],["Loudoun, VA",4.5,"b"],["Fairfax, VA",4.6],["Arlington, VA",5.7]];
   document.getElementById("dpr").innerHTML=years.map(([c,y,k])=>`<div class="${k||""}"><span>${esc(c)}</span><i style="width:${y/5.7*100}%"></i><b>${y}</b></div>`).join("");
-  const park=[["1 year",22,16],["2 years",14,9],["3 years",11,7],["4 years",9,5],["5 years",7,3]];
-  document.getElementById("park").innerHTML=park.map(([y,...v])=>`<div class="pair"><span>${y}</span><div>${v.map(n=>`<p><i style="width:${n/25*100}%"></i>${n}%</p>`).join("")}</div></div>`).join("");
   const mins=[30,25,20,15,12,10,8,6,5,4,3,2],lead={b:[22,21,19,17,16,15,14,12,12,11,10,9],a:[19,18,16,14,13,12,11,10,9,8,7,6]};
   const nfl=document.getElementById("nfl");
   const drawNfl=()=>{
